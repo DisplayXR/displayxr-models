@@ -20,6 +20,15 @@ Every file is published once, under its SHA-256, as an asset of the permanent [`
 
 Total: 2.99 GB (installer set ≈ 1.65 GB).
 
+### Core ML variants
+
+Two more blobs are on the release but not in `models.json`, because only the native DisplayXR converter on macOS uses them ([`displayxr-conversion-open`](https://github.com/DisplayXR/displayxr-conversion-open), which lists them in its own pack). They are the streaming models above with each scalar-index `Gather` rewritten as `Slice` + `Squeeze`, so Core ML runs the graph in one piece. Same weights, same output, same licence (Apache-2.0).
+
+| name | from | size | sha256 |
+|---|---|---|---|
+| `vda-small-coreml-518x294` | `vda-small-stream-518x294` | 58 MB | `db51cb27484fcd302eba5ccc901c98a3fa7204b7a5b9979dafe839dd111386e7` |
+| `vda-small-coreml-364x210` | `vda-small-stream-364x210` | 58 MB | `c76b9097897e9efc5021ff5010cc0292a10d0495eef89170a5a16061a7405b3b` |
+
 ## Licences
 
 These files are ONNX conversions of the upstream authors' released weights; each blob carries its upstream licence (Apache-2.0 or MIT), reproduced in [`LICENSES/`](LICENSES/). Only permissively licensed models are published here — models under non-commercial or research-only terms are deliberately excluded. Conversion notes: DINOv2 position embeddings are baked for the fixed input resolution; the streaming Video-Depth-Anything export carries its 42-slot temporal cache as explicit inputs/outputs; MoGe-3 is exported without its CUDA-only sparse refiner (`refine_steps=0`); "w16" means fp16 weights with fp32 compute (pure fp16 compute is numerically unsafe on WebGPU for the streaming model).
